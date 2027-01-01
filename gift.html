@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>A SpendBreak Pro gift</title><link rel="stylesheet" href="style.css">
+<style>
+  .btn { display: inline-block; padding: 14px 22px; border-radius: 14px; background: #FF3F7F; color: #fff; font-weight: 800; text-decoration: none; }
+  .box { border: 1px solid #e5e3ee; border-radius: 14px; padding: 14px 16px; margin: 18px 0; }
+  .muted { color: #6b6880; font-size: 14px; }
+  button { font: inherit; padding: 8px 14px; border-radius: 10px; border: 1px solid #d9d6e5; background: #fff; cursor: pointer; }
+</style></head>
+<body>
+<h1>🎁 You've been given SpendBreak Pro</h1>
+<div id="ok" hidden>
+  <p>Someone close to SpendBreak sent you free Pro. It works once, on one phone, so open it on the phone you'll use.</p>
+  <ol>
+    <li>Install <strong>SpendBreak</strong> from Google Play or the App Store, and open it once.</li>
+    <li>Come back to this page on the same phone and tap the button.</li>
+  </ol>
+  <p><a id="open" class="btn" href="#">Open in SpendBreak</a></p>
+  <div class="box">
+    <p><strong>Button didn't work?</strong> Copy this page's link, then in SpendBreak go to Settings → “Got a friends &amp; family invite?” and paste it.</p>
+    <button id="copy" type="button">Copy the invite link</button> <span id="copied" class="muted" hidden>Copied</span>
+  </div>
+  <p class="muted">Please don't pass this link on: once it's claimed it stops working for everyone else. This page doesn't send your invite anywhere; it only hands it to the app.</p>
+</div>
+<div id="bad" hidden>
+  <p>This link is incomplete. Ask the person who sent it to send the whole link again.</p>
+</div>
+<script>
+  // The invite sits after "#", which browsers never send to the website.
+  var m = location.hash.match(/t=([A-Za-z0-9_-]{43})/);
+  if (m) {
+    document.getElementById('ok').hidden = false;
+    document.getElementById('open').href = 'spendbrake://gift?t=' + m[1];
+    document.getElementById('copy').onclick = function () {
+      navigator.clipboard.writeText(location.href).then(function () { document.getElementById('copied').hidden = false; });
+    };
+  } else {
+    document.getElementById('bad').hidden = false;
+  }
+</script>
+</body></html>
